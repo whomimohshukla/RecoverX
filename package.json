@@ -1,0 +1,22 @@
+{
+  "name": "recoverx",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RecoverX — professional desktop data recovery for Windows and Linux",
+  "workspaces": [
+    "desktop"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @recoverx/desktop",
+    "launch": "npm run launch --workspace @recoverx/desktop",
+    "build": "npm run build --workspace @recoverx/desktop",
+    "typecheck": "npm run typecheck --workspace @recoverx/desktop",
+    "test": "npm run test --workspace @recoverx/desktop",
+    "native:build": "node desktop/scripts/build-native.mjs",
+    "native:test": "cargo test --manifest-path native/Cargo.toml --workspace",
+    "native:check": "cargo check --manifest-path native/Cargo.toml --workspace --all-targets",
+    "package:dir": "npm run package:dir --workspace @recoverx/desktop",
+    "package:linux": "npm run package:linux --workspace @recoverx/desktop",
+    "package:win": "npm run package:win --workspace @recoverx/desktop"
+  }
+}

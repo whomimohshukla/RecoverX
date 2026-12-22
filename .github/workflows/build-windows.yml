@@ -1,0 +1,62 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    name: Test and package (Windows x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Typecheck desktop
+        run: npm run typecheck
+
+      - name: Run native tests
+        run: cargo test --manifest-path native/Cargo.toml --workspace
+
+      - name: Build native engine and copy binary
+        run: npm run native:build
+
+      - name: Run desktop tests
+        run: npm test
+
+      - name: Package Windows NSIS installer
+        run: npm run package:win
+        env:
+          # Optional code signing. Configure WIN_CSC_LINK / WIN_CSC_KEY_PASSWORD
+          # repository secrets in GitHub; no certificates live in this repo.
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: RecoverX-Windows-x64
+          path: desktop/release/*.exe
+          if-no-files-found: error

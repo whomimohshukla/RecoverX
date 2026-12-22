@@ -1,0 +1,50 @@
+appId: com.recoverx.desktop
+productName: RecoverX
+copyright: Copyright © 2026 RecoverX
+asar: true
+compression: maximum
+npmRebuild: false
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+extraResources:
+  - from: resources/bin
+    to: bin
+    filter:
+      - "**/*"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.ico
+  artifactName: ${productName}-${version}-windows-${arch}-setup.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: RecoverX
+  deleteAppDataOnUninstall: false
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  icon: resources/icon.png
+  category: Utility
+  executableName: recoverx
+  syncDesktopName: true
+  synopsis: Read-only desktop data recovery suite
+  description: RecoverX inspects and recovers lost data from Windows and Linux storage devices using strictly read-only source access.
+  maintainer: RecoverX Maintainers <maintainers@recoverx.invalid>
+  artifactName: ${productName}-${version}-linux-${arch}.${ext}

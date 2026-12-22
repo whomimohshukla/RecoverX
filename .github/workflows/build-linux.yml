@@ -1,0 +1,64 @@
+name: Linux build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-x64:
+    name: Test and package (Linux x64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install packaging prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libarchive-tools
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Typecheck desktop
+        run: npm run typecheck
+
+      - name: Run native tests
+        run: cargo test --manifest-path native/Cargo.toml --workspace
+
+      - name: Build native engine and copy binary
+        run: npm run native:build
+
+      - name: Run desktop tests
+        run: npm test
+
+      - name: Package Linux AppImage and deb
+        run: npm run package:linux
+
+      - name: Upload Linux packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: RecoverX-Linux-x64
+          path: |
+            desktop/release/*.AppImage
+            desktop/release/*.deb
+          if-no-files-found: error

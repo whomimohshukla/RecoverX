@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: dark;
+  --background: #060a11;
+  --foreground: #e9f0fa;
+  --card: #0a111e;
+  --card-foreground: #e9f0fa;
+  --popover: #0c1424;
+  --popover-foreground: #e9f0fa;
+  --primary: #3fe3ff;
+  --primary-foreground: #031018;
+  --secondary: #142137;
+  --secondary-foreground: #cdd9ea;
+  --muted: #0f1a2c;
+  --muted-foreground: #8393ab;
+  --accent: #8f7dff;
+  --accent-foreground: #f2efff;
+  --destructive: #ff5f70;
+  --destructive-foreground: #fff5f6;
+  --success: #34e2a2;
+  --warning: #ffb454;
+  --border: rgba(151, 181, 219, 0.13);
+  --input: rgba(151, 181, 219, 0.2);
+  --ring: rgba(63, 227, 255, 0.55);
+  --sidebar: #070c15;
+  --sidebar-foreground: #c7d3e5;
+  --radius: 0.9rem;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 14px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: rgba(63, 227, 255, 0.24);
+    color: #f4fbff;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(141, 169, 207, 0.18);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(141, 169, 207, 0.32);
+    background-clip: content-box;
+  }
+}
+
+@layer utilities {
+  .app-backdrop {
+    position: relative;
+    background:
+      radial-gradient(1100px 620px at 12% -8%, rgba(34, 190, 238, 0.12), transparent 62%),
+      radial-gradient(900px 540px at 92% 4%, rgba(126, 104, 255, 0.1), transparent 60%),
+      radial-gradient(800px 500px at 55% 112%, rgba(31, 132, 180, 0.08), transparent 64%),
+      var(--background);
+  }
+
+  .app-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(148, 180, 220, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 180, 220, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 78%);
+  }
+
+  .glass-panel {
+    background: linear-gradient(155deg, rgba(18, 30, 50, 0.82), rgba(8, 14, 25, 0.9));
+    border: 1px solid rgba(151, 181, 219, 0.13);
+    box-shadow:
+      0 24px 60px -32px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(18px);
+  }
+
+  .glass-subtle {
+    background: linear-gradient(160deg, rgba(20, 33, 55, 0.55), rgba(9, 16, 28, 0.65));
+    border: 1px solid rgba(151, 181, 219, 0.1);
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, #f4f9ff 8%, #9ceeff 48%, #b7adff 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ring-glow {
+    box-shadow: 0 0 0 1px rgba(63, 227, 255, 0.28), 0 0 32px -6px rgba(63, 227, 255, 0.35);
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 2.2s linear infinite;
+  }
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dialog-overlay[data-state="open"] {
+  animation: overlay-in 0.18s ease-out;
+}
+
+.dialog-content[data-state="open"] {
+  animation: dialog-in 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tooltip-content[data-state="delayed-open"],
+.tooltip-content[data-state="instant-open"] {
+  animation: tooltip-in 0.14s ease-out;
+}

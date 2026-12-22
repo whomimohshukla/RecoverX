@@ -1,0 +1,19 @@
+[package]
+name = "recoverx-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "recoverx-engine"
+path = "src/main.rs"
+
+[dependencies]
+recoverx-core = { path = "../recoverx-core" }
+recoverx-platform = { path = "../recoverx-platform" }
+recoverx-recovery = { path = "../recoverx-recovery" }
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "io-util", "sync", "time"] }
